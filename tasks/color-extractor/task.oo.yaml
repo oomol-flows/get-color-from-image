@@ -1,0 +1,87 @@
+inputs_def:
+  - handle: image_path
+    description: "Image file path for color extraction"
+    json_schema:
+      type: string
+      ui:widget: file
+      ui:options:
+        filters:
+          - name: Images
+            extensions:
+              - jpg
+              - jpeg
+              - png
+              - bmp
+              - gif
+              - webp
+    nullable: false
+
+  - handle: color_count
+    description: "Number of colors to extract for palette mode"
+    json_schema:
+      type: number
+      minimum: 2
+      maximum: 20
+      default: 5
+    value: 5
+    nullable: false
+
+  - handle: quality
+    description: "Sampling quality (1-10, higher is more accurate but slower)"
+    json_schema:
+      type: number
+      minimum: 1
+      maximum: 10
+      default: 10
+    value: 10
+    nullable: false
+
+  - handle: output_format
+    description: "Color output format"
+    json_schema:
+      type: string
+      enum:
+        - rgb
+        - hex
+        - both
+      default: both
+    value: both
+    nullable: false
+
+outputs_def:
+  - handle: dominant_color
+    description: "Dominant color information"
+    json_schema:
+      type: object
+      properties:
+        rgb:
+          type: array
+          items:
+            type: number
+        hex:
+          type: string
+
+  - handle: palette
+    description: "Color palette array"
+    json_schema:
+      type: array
+      items:
+        type: object
+        properties:
+          rgb:
+            type: array
+            items:
+              type: number
+          hex:
+            type: string
+
+executor:
+  name: python
+  options:
+    entry: __init__.py
+    spawn: false
+
+title: "Color Extractor"
+icon: ":carbon:color-palette:"
+description: "Extract dominant colors and color palettes from images using Color
+  Thief algorithm"
