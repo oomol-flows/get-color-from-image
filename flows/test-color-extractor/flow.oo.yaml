@@ -4,9 +4,7 @@ nodes:
     task: self::color-extractor
     inputs_from:
       - handle: image_path
-        value: "/oomol-driver/oomol-storage/test-image.jpg"
-      - handle: mode
-        value: "dominant"
+        value: /oomol-driver/oomol-storage/image/5bfdb7727347205bbea44d0e44ac4a27.png
       - handle: color_count
         value: 5
       - handle: quality
@@ -18,9 +16,7 @@ nodes:
     task: self::color-extractor
     inputs_from:
       - handle: image_path
-        value: "/oomol-driver/oomol-storage/test-image.jpg"
-      - handle: mode
-        value: "palette"
+        value: /oomol-driver/oomol-storage/image/edited_image.jpg
       - handle: color_count
         value: 8
       - handle: quality

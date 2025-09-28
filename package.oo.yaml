@@ -1,11 +1,11 @@
-version: 0.0.1
+version: 0.0.2
 scripts:
   bootstrap: |
     npm install
     poetry install --no-root
 name: get-color-from-image
 repository: https://github.com/oomol-flows/get-color-from-image.git
-releaseNotes: init
 icon: ./icon.png
 displayName: "%key1%"
 description: "%a-powerful-visual-workflow-tool-for-extracting-colors-from-image%"
+releaseNotes: update
